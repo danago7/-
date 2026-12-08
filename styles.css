@@ -210,3 +210,102 @@
   .skin-care-bottom { flex-direction: column; align-items: stretch; gap: 12px; }
   .skin-care-bottom a { text-align: center; }
 }
+
+/* V42: Use V41 skin-care design language for new admission detail section. */
+.admission-care-section{scroll-margin-top:84px}
+@media(max-width:650px){.admission-care-section{scroll-margin-top:70px}}
+
+/* V43 skin-care campaign popup. No changes to the existing website styles. */
+.skin-promo-modal[hidden] { display: none !important; }
+.skin-promo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(6, 23, 48, .64);
+  overscroll-behavior: contain;
+}
+.skin-promo-dialog {
+  width: min(100%, 470px);
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  position: relative;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 24, 64, .32);
+  scrollbar-width: thin;
+}
+.skin-promo-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 50%;
+  background: rgba(6, 21, 51, .62);
+  color: #fff;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+}
+.skin-promo-image-link { display: block; line-height: 0; }
+.skin-promo-image-link img {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 104px);
+  max-height: calc(100dvh - 104px);
+  height: auto;
+  object-fit: contain;
+}
+.skin-promo-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 14px 14px;
+  background: #fff;
+}
+.skin-promo-actions button {
+  min-height: 40px;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.skin-promo-day {
+  border: 1px solid #dce7f6;
+  color: #28588d;
+  background: #f5f9ff;
+  text-align: left;
+}
+.skin-promo-dismiss {
+  min-width: 77px;
+  border: 1px solid #1253a2;
+  background: #1253a2;
+  color: #fff;
+}
+body.skin-promo-lock { overflow: hidden; }
+.skin-promo-x:focus-visible,
+.skin-promo-actions button:focus-visible,
+.skin-promo-image-link:focus-visible {
+  outline: 3px solid #68adff;
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .skin-promo-modal { padding: 12px; }
+  .skin-promo-dialog { width: min(100%, 430px); max-height: calc(100dvh - 24px); border-radius: 14px; }
+  .skin-promo-image-link img { max-height: calc(100dvh - 90px); }
+  .skin-promo-actions { padding: 10px 11px 12px; }
+  .skin-promo-actions button { font-size: 12px; }
+  .skin-promo-x { top: 8px; right: 8px; }
+}
